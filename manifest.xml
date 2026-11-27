@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>f2af011d-001c-4d92-a8d1-d241bcf97b05</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Josh (personal)</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Scam Checker"/>
+  <Description DefaultValue="Checks the open email for scam, phishing and spoofing signs. Runs privately; never opens links or attachments."/>
+  <IconUrl DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/"/>
+  <AppDomains>
+    <AppDomain>https://astrokidstudios.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <!-- Smallest permission Outlook offers: read the one email that is open. -->
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>true</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.3">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <DesktopFormFactor>
+            <ExtensionPoint xsi:type="MessageReadCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="scamGroup">
+                  <Label resid="GroupLabel"/>
+                  <Control xsi:type="Button" id="scamButton">
+                    <Label resid="ButtonLabel"/>
+                    <Supertip>
+                      <Title resid="ButtonLabel"/>
+                      <Description resid="ButtonTip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon16"/>
+                      <bt:Image size="32" resid="Icon32"/>
+                      <bt:Image size="80" resid="Icon80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="TaskpaneUrl"/>
+                      <SupportsPinning>true</SupportsPinning>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+          <MobileFormFactor>
+            <ExtensionPoint xsi:type="MobileMessageReadCommandSurface">
+              <Group id="mobileScamGroup">
+                <Label resid="GroupLabel"/>
+                <Control xsi:type="MobileButton" id="mobileScamButton">
+                  <Label resid="ButtonLabel"/>
+                  <Icon xsi:type="bt:MobileIconList">
+                    <bt:Image size="25" scale="1" resid="Icon25"/>
+                    <bt:Image size="25" scale="2" resid="Icon48"/>
+                    <bt:Image size="25" scale="3" resid="Icon80"/>
+                    <bt:Image size="32" scale="1" resid="Icon32"/>
+                    <bt:Image size="32" scale="2" resid="Icon64"/>
+                    <bt:Image size="32" scale="3" resid="Icon128"/>
+                    <bt:Image size="48" scale="1" resid="Icon48"/>
+                    <bt:Image size="48" scale="2" resid="Icon128"/>
+                    <bt:Image size="48" scale="3" resid="Icon128"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="TaskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </ExtensionPoint>
+          </MobileFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon16" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-16.png"/>
+          <bt:Image id="Icon25" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-25.png"/>
+          <bt:Image id="Icon32" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-32.png"/>
+          <bt:Image id="Icon48" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-48.png"/>
+          <bt:Image id="Icon64" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-64.png"/>
+          <bt:Image id="Icon80" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-80.png"/>
+          <bt:Image id="Icon128" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/assets/icon-128.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="TaskpaneUrl" DefaultValue="https://astrokidstudios.github.io/outlook-scam-checker/taskpane.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="GroupLabel" DefaultValue="Scam Checker"/>
+          <bt:String id="ButtonLabel" DefaultValue="Check for scams"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="ButtonTip" DefaultValue="Check this email for scam, phishing and spoofing signs. Nothing is opened or sent anywhere."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

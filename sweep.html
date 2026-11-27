@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only Microsoft's own sign-in and mail servers can be contacted. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://login.microsoftonline.com https://login.live.com https://graph.microsoft.com; frame-src https://login.microsoftonline.com https://login.live.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Inbox Sweep</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="vendor/msal-browser-3.27.0.min.js"></script>
+  <script src="config.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="sweep.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Inbox Sweep (Microsoft account)</h1>
+  <div class="card">
+    <p>Sign in with your Microsoft email. This page reads your recent inbox <b>in your browser only</b> and lists anything that looks like a scam or phishing. Nothing is sent anywhere except to Microsoft, which already holds your email.</p>
+    <p class="muted small">Suspicious emails go to <b>Junk</b> or <b>Deleted Items</b>, never permanently deleted, so you can undo any mistake. Sign out when you're done.</p>
+    <p>
+      <button id="signin">Sign in with Microsoft</button>
+      <button id="scan" hidden>Scan last <span id="n">100</span> emails</button>
+      <button id="signout" hidden>Sign out</button>
+    </p>
+    <div id="status" class="muted"></div>
+  </div>
+  <div id="list"></div>
+  <div class="card" id="actions" hidden>
+    <button id="toJunk">Move ticked to Junk</button>
+    <button id="toTrash">Move ticked to Deleted Items</button>
+    <label class="small"><input type="checkbox" id="all"> Tick all</label>
+  </div>
+</div>
+</body>
+</html>
